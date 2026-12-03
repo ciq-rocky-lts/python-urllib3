@@ -6,7 +6,7 @@
 
 Name:           python-%{srcname}
 Version:        1.26.5
-Release:        6.1%{?dist}
+Release:        6.2%{?dist}
 Summary:        Python HTTP library with thread-safe connection pooling and file post
 
 License:        MIT
@@ -52,6 +52,10 @@ Patch7: CVE-2026-21441.patch
 Patch8: CVE-2026-44431.patch
 # CVE-2026-44432 — upstream backport
 Patch9: CVE-2026-44432.patch
+# CVE-2026-97689
+Patch10: python-urllib3-1.26.5-CVE-2026-97689.patch
+# CVE-2026-97687
+Patch11: python-urllib3-1.26.5-CVE-2026-97687.patch
 
 %description
 Python HTTP module with connection pooling and file POST abilities.
@@ -155,6 +159,10 @@ ln -s %{python3_sitelib}/__pycache__/six.cpython-%{python3_version_nodots}.pyc \
 
 
 %changelog
+* Thu Nov 19 2026 pmp <packager@ciq.com> - 1.26.5-6.2
+- Fix CVE-2026-97689
+- Fix CVE-2026-97687
+
 * Tue Jul 14 2026 Jason Rodriguez <jrodriguez@ciq.com> - 1.26.5-6.1
 - Fix CVE-2025-66471
 - Fix CVE-2025-66418
